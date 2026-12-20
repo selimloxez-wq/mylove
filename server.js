@@ -256,8 +256,8 @@ function getState(r, p) {
       category: question[0],
       text: question[1],
       options: question.slice(2).map(v =>
-        v === "$A" ? "💜 " + r.players[0].name :
-        v === "$B" ? "🩷 " + r.players[1].name : v
+        v === "$A" ? "🦆 " + r.players[0].name :
+        v === "$B" ? "🐖 " + r.players[1].name : v
       )
     } : null,
 
@@ -289,7 +289,7 @@ function api(d) {
   const name = String(d.name || "").trim().slice(0, 18);
 
   if (d.action === "create") {
-    requireCondition(name, "Введи своё имя");
+    requireCondition(name, "Введи своё имя сука тварь");
     requireCondition(rooms.size < 500, "Сервер временно занят");
 
     const code = roomCode();
@@ -315,7 +315,7 @@ function api(d) {
   requireCondition(r, "Комната не найдена или уже закрыта");
 
   if (d.action === "join") {
-    requireCondition(name, "Введи своё имя");
+    requireCondition(name, "Введи своё имя сука тварь");
     requireCondition(r.players.length === 1, "Комната уже заполнена");
     requireCondition(r.phase === "lobby", "Игра уже началась");
 
@@ -352,7 +352,7 @@ function api(d) {
 
     if (d.action === "answer") {
       requireCondition(r.phase === "question", "Ответы уже раскрыты");
-      requireCondition(r.answers[p] === null, "Ты уже ответил");
+      requireCondition(r.answers[p] === null, "Ты уже ответил тупой");
 
       const count = r.deck[r.index].length - 2;
 
@@ -388,7 +388,7 @@ function api(d) {
     } else if (d.action === "next") {
       requireCondition(
         r.phase === "result" && !r.offer,
-        "Подождите завершения раунда"
+        "Подождите завершения раунда сука"
       );
 
       r.ready[p] = true;
@@ -427,7 +427,7 @@ const html = `<!DOCTYPE html>
 content="width=device-width,initial-scale=1,viewport-fit=cover">
 
 <meta name="theme-color" content="#100b20">
-<title>Telepathy — На одной волне</title>
+<title>проверка — на нашу тупость</title>
 
 <style>
 
@@ -971,25 +971,25 @@ function home() {
   app.innerHTML =
     '<div class="enter">'+
     '<div class="hero">💞</div>'+
-    '<h1>TELEPATHY</h1>'+
-    '<p>Два сердца. Одна волна.</p>'+
+    '<h1jпроверка бляд</h1>'+
+    '<p>Два сердца.два дибила.</p>'+
     '<div class="card">'+
-    '<h3>Начнём наше свидание?</h3>'+
+    '<h3>Начнём наше свидание?сучара</h3>'+
     '<input id="name" maxlength="18" placeholder="Твоё имя" autocomplete="off">'+
     '<select id="length">'+
-    '<option value="10">10 вопросов · Разминка</option>'+
+    '<option value="10">10 вопросов · Разминка б</option>'+
     '<option value="20" selected>20 вопросов · Свидание</option>'+
-    '<option value="30">30 вопросов · Большая игра</option>'+
-    '<option value="50">50 вопросов · Целый вечер</option>'+
+    '<option value="30">30 вопросов · ждут тебя разьебать</option>'+
+    '<option value="50">50 вопросов · 50 вопрсов ада</option>'+
     '</select>'+
-    '<button onclick="connect(1)">💜 Создать комнату</button>'+
+    '<button onclick="connect(1)">💜 Создать комнату бляд</button>'+
     '<div class="line"></div>'+
     '<input id="code" inputmode="numeric" maxlength="6" '+
-    'placeholder="Код комнаты" value="'+
+    'placeholder="Код комнаты веди лох" value="'+
     esc(/^\\d{6}$/.test(invitation)?invitation:"")+'">'+
     '<button class="secondary" onclick="connect(0)">Войти в комнату →</button>'+
     '</div>'+
-    '<p class="small">Для двоих · Онлайн · Без регистрации</p>'+
+    '<p class="small">Для двоих · Онлайн · Без денег фрии как скачать секс 18+поорно</p>'+
     '</div>';
 
   document.getElementById("name").value =
@@ -1170,14 +1170,14 @@ function lobby(s) {
     '<p>Код приглашения</p>'+
     '<div class="code">'+s.code+'</div>'+
     '<p>'+s.length+' вопросов для вас двоих</p>'+
-    '<button class="secondary" onclick="share()">🔗 Пригласить партнёра</button>'+
+    '<button class="secondary" onclick="share()">🔗 Пригласить партнёра блять</button>'+
     '</div>'+
     (s.names.length === 2?
       (s.me === 0?
-        '<button onclick="action(\\'start\\')">Начать игру 💜</button>':
-        '<div class="card">Ждём, пока партнёр начнёт игру…</div>'):
-      '<div class="card">💭 Ждём подключения второго игрока…</div>')+
-    '<p class="small">Совет: созвонитесь перед началом игры</p>'+
+        '<button onclick="action(\\'start\\')">Начать ебаную игру 💜</button>':
+        '<div class="card">Ждём, пока партнёр нажмет на ебаную кнопку…</div>'):
+      '<div class="card">💭 Ждём подключения второго отбитого дибила</div>')+
+    '<p class="small">Совет: пойти нахуй</p>'+
     '</div>';
 }
 
@@ -1187,13 +1187,13 @@ async function share() {
   try {
     if (navigator.share) {
       await navigator.share({
-        title:"Telepathy 💞",
-        text:"Давай проверим нашу телепатию? ❤️",
+        title:"проверка на дибилзм 💞",
+        text:"Давай проверим на сколько мы тупие бляди? ❤️",
         url
       });
     } else {
       await navigator.clipboard.writeText(url);
-      toast("Ссылка скопирована 💜");
+      toast("Ссылка скопирована ебалн 💜");
     }
   } catch(e) {
     if (e.name !== "AbortError") prompt("Скопируй ссылку",url);
@@ -1310,7 +1310,7 @@ function result(s) {
     '<div class="card enter">'+
     '<div class="big">'+(same?"💞":"🤭")+'</div>'+
     '<h2 class="'+(same?"matched":"")+'">'+
-    (same?"Вы совпали!":"Разные мысли!")+
+    (same?"мысли совпали мы крутые!":"Разные мысли блять тупорылая ты!")+
     '</h2>'+
     '<p style="margin-top:12px">'+esc(q.text)+'</p>'+
     '<div class="result">'+cards+'</div>'+
@@ -1318,7 +1318,7 @@ function result(s) {
       '<div class="reward">'+
       (s.reward>0?"+":"")+s.reward+' ❤️</div>':"")+
     '<p>'+(same?
-      (s.streak>=3?"🔥 Вы просто читаете мысли!":"Вы на одной волне!") :
+      (s.streak>=3?"🔥 Вы просто читаете мысли!":"Вы на одной волне туц туц туц музыка где!") :
       "Расскажите друг другу, почему выбрали именно это")+
     '</p></div>'+controls;
 }
